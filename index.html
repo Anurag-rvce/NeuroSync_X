@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeuroSync X — The Future in Your Hands</title>
+  <!-- Futuristic & clean typography with safe system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient 22nd-century holographic background layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-scanlines" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-cyan" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-purple" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top HUD Header -->
+    <header class="hud-header">
+      <div class="brand-group">
+        <div class="brand-emblem" aria-hidden="true">
+          <span class="emblem-core"></span>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">NeuroSync X</h1>
+            <span class="tech-chip" aria-hidden="true">OS v22.4</span>
+          </div>
+          <p class="brand-tagline">Your Future. Your Control.</p>
+        </div>
+      </div>
+
+      <div class="hud-telemetry" aria-label="System telemetry">
+        <div class="telemetry-pill">
+          <span class="pulse-dot"></span>
+          <span>NEURAL LINK: ONLINE</span>
+        </div>
+        <div class="telemetry-clock" id="hudClock">00:00:00</div>
+      </div>
+    </header>
+
+    <!-- Main Holographic Dashboard Grid -->
+    <main class="dashboard-grid">
+      <!-- SECTION 1: FOCUS ZONE (MindSync) -->
+      <section class="holo-panel focus-zone" aria-labelledby="focusZoneHeading">
+        <div class="panel-corner corner-tl" aria-hidden="true"></div>
+        <div class="panel-corner corner-br" aria-hidden="true"></div>
+
+        <div class="panel-header">
+          <div>
+            <span class="panel-kicker">MODULE 01 // MINDSYNC</span>
+            <h2 id="focusZoneHeading" class="panel-title">Focus Zone</h2>
+          </div>
+          <span id="timerStatusBadge" class="status-badge status-standby" aria-live="polite">STANDBY</span>
+        </div>
+
+        <!-- Session Duration Presets -->
+        <div class="preset-bar" role="group" aria-label="Focus session duration presets">
+          <button type="button" class="preset-btn" data-minutes="15">15m Sync</button>
+          <button type="button" class="preset-btn active" data-minutes="25">25m Deep</button>
+          <button type="button" class="preset-btn" data-minutes="45">45m Sprint</button>
+          <button type="button" class="preset-btn" data-minutes="60">60m Flow</button>
+        </div>
+
+        <!-- Circular Holographic Countdown Ring -->
+        <div class="timer-stage">
+          <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+            <defs>
+              <linearGradient id="neonRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00f0ff" />
+                <stop offset="50%" stop-color="#3b82f6" />
+                <stop offset="100%" stop-color="#a855f7" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="110" cy="110" r="96" />
+            <circle class="ring-reticle" cx="110" cy="110" r="82" />
+            <circle
+              id="timerProgressCircle"
+              class="ring-progress"
+              cx="110"
+              cy="110"
+              r="96"
+            />
+          </svg>
+
+          <div class="timer-readout">
+            <span class="readout-label">REMAINING TIME</span>
+            <div id="timerDisplay" class="timer-digits">25:00</div>
+            <span id="sessionLabel" class="readout-sub">Deep Focus Protocol</span>
+          </div>
+        </div>
+
+        <!-- Timer Controls -->
+        <div class="timer-controls">
+          <button type="button" id="startFocusBtn" class="btn btn-primary">
+            <span class="btn-glow"></span>
+            Start Focus
+          </button>
+          <button type="button" id="pauseFocusBtn" class="btn btn-secondary" disabled>
+            Pause
+          </button>
+          <button type="button" id="resetFocusBtn" class="btn btn-ghost">
+            Reset
+          </button>
+        </div>
+
+        <!-- Completed Sessions Counter -->
+        <div class="focus-footer">
+          <span>Completed Neural Cycles</span>
+          <strong id="completedCyclesCount" class="metric-value">0</strong>
+        </div>
+      </section>
+
+      <!-- SECTION 2: TASK COMMAND CENTRE (Smart Task Manager) -->
+      <section class="holo-panel task-centre" aria-labelledby="taskCentreHeading">
+        <div class="panel-corner corner-tl" aria-hidden="true"></div>
+        <div class="panel-corner corner-br" aria-hidden="true"></div>
+
+        <div class="panel-header">
+          <div>
+            <span class="panel-kicker">MODULE 02 // SMART TASK MANAGER</span>
+            <h2 id="taskCentreHeading" class="panel-title">Task Command Centre</h2>
+          </div>
+          <span id="taskCounterBadge" class="status-badge status-info">0 / 0 DONE</span>
+        </div>
+
+        <!-- Add Task Form -->
+        <form id="taskForm" class="task-form" autocomplete="off">
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="taskInput"
+              class="task-input"
+              placeholder="Enter mission directive..."
+              maxlength="120"
+              aria-label="New task description"
+              required
+            />
+          </div>
+          <button type="submit" id="addTaskBtn" class="btn btn-accent">
+            Add Task
+          </button>
+        </form>
+
+        <!-- Task Progress Bar & Filter Controls -->
+        <div class="task-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter tasks">
+            <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
+              All
+            </button>
+            <button type="button" class="filter-tab" data-filter="pending" role="tab" aria-selected="false">
+              Pending
+            </button>
+            <button type="button" class="filter-tab" data-filter="completed" role="tab" aria-selected="false">
+              Completed
+            </button>
+          </div>
+          <button type="button" id="clearCompletedBtn" class="text-action-btn">
+            Clear Completed
+          </button>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="taskProgressBar" class="progress-fill"></div>
+        </div>
+
+        <!-- Dynamic Task List -->
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+        <!-- Empty State -->
+        <div id="emptyTaskState" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">◇</div>
+          <p>No active directives in your neural queue.</p>
+          <span>Add a task above to initialize your workflow.</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
